@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) =>
 	mode.startsWith("iife")
 		? {
 				build: {
+					cssMinify: "esbuild",
 					emptyOutDir: !mode.includes("-"), // IIFE build without dash is the first to build
 					outDir: dist,
 					minify: true,
@@ -91,6 +92,7 @@ export default defineConfig(({ mode }) =>
 					}),
 				],
 				build: {
+					cssMinify: "esbuild",
 					emptyOutDir: false, // This runs after IIFE build, so we don't want to clear the dist folder
 					outDir: dist,
 					sourcemap: true,
